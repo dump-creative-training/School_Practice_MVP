@@ -21,7 +21,7 @@ namespace Prac
             getButtonView.Initialize(model.GetCoinNum);
             getButtonView.OnClickButton += model.GetCoin;
 
-            upgradeButtonView.Initialize(Model.RequiredUpgradeCoin);
+            upgradeButtonView.Initialize(model.RequiredUpgradeCoin);
             upgradeButtonView.OnClickButton += model.Upgrade;
         }
 
@@ -31,9 +31,10 @@ namespace Prac
             upgradeButtonView.SetInteractable(model.CanUpgrade());
         }
 
-        private void Upgrade(int getCoinNum)
+        private void Upgrade(int getCoinNum, int requireNum)
         {
             getButtonView.SetGetNum(getCoinNum);
+            upgradeButtonView.SetRequireNum(requireNum);
             upgradeButtonView.SetInteractable(model.CanUpgrade());
         }
     }

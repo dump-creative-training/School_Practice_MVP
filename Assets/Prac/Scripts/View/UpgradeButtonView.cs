@@ -16,8 +16,13 @@ namespace Prac
         public void Initialize(int requireNum)
         {
             button.onClick.AddListener(() => OnClickButton?.Invoke());
-            requireNumText.SetText(requireNum.ToString());
             button.interactable = false;
+            SetRequireNum(requireNum);
+        }
+
+        public void SetRequireNum(int requireNum)
+        {
+            requireNumText.SetText(requireNum.ToString());
         }
 
         public void SetInteractable(bool interactable)
