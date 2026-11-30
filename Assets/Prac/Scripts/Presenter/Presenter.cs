@@ -7,6 +7,8 @@ namespace Prac
         [SerializeField] private CurrentCoinView currentCoinView;
         [SerializeField] private GetButtonView getButtonView;
         [SerializeField] private UpgradeButtonView upgradeButtonView;
+        [SerializeField] private AddNumText addNumTextPrefab;
+        [SerializeField] private Transform addNumTextParent;
 
         private Model model;
 
@@ -15,6 +17,7 @@ namespace Prac
             model = new Model();
             model.OnCurrentCoinChanged += CurrentCoinChanged;
             model.OnUpgrade += Upgrade;
+            model.OnNotifyAddNum += ShowAddNum;
 
             currentCoinView.SetNum(model.CurrentCoinNum);
 
@@ -36,6 +39,12 @@ namespace Prac
             getButtonView.SetGetNum(getCoinNum);
             upgradeButtonView.SetRequireNum(requireNum);
             upgradeButtonView.SetInteractable(model.CanUpgrade());
+        }
+
+        private void ShowAddNum(int addNum)
+        {
+            AddNumText addNumText = Instantiate(addNumTextPrefab, addNumTextParent);
+            addNumText.Play(addNum);
         }
     }
 }

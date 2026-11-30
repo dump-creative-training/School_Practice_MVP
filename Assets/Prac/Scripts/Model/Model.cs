@@ -10,6 +10,7 @@ namespace Prac
 
         public event Action<int, int> OnUpgrade;
         public event Action<int> OnCurrentCoinChanged;
+        public event Action<int> OnNotifyAddNum;
 
         public int CurrentCoinNum { get; private set; }
         public int GetCoinNum { get; private set; }
@@ -38,6 +39,7 @@ namespace Prac
         {
             CurrentCoinNum += GetCoinNum;
             OnCurrentCoinChanged?.Invoke(CurrentCoinNum);
+            OnNotifyAddNum?.Invoke(GetCoinNum);
         }
 
         public bool CanUpgrade() => CurrentCoinNum >= RequiredUpgradeCoin;
