@@ -13,6 +13,28 @@ namespace Prac
         void Start()
         {
             model = new Model();
+            model.OnCurrentCoinChanged += CurrentCoinChanged;
+            model.OnUpgrade += Upgrade;
+
+            currentCoinView.SetNum(model.CurrentCoinNum);
+
+            getButtonView.Initialize(model.GetCoinNum);
+            getButtonView.OnClickButton += model.GetCoin;
+
+            upgradeButtonView.Initialize(Model.RequiredUpgradeCoin);
+            upgradeButtonView.OnClickButton += model.Upgrade;
+        }
+
+        private void CurrentCoinChanged(int currentCoin)
+        {
+            currentCoinView.SetNum(currentCoin);
+            upgradeButtonView.SetInteractable(model.CanUpgrade());
+        }
+
+        private void Upgrade(int getCoinNum)
+        {
+            getButtonView.SetGetNum(getCoinNum);
+            upgradeButtonView.SetInteractable(model.CanUpgrade());
         }
     }
 }
