@@ -9,7 +9,7 @@ namespace Prac
 
         public void SetNum(int num)
         {
-            currentNumText.SetText(num.ToString());
+            currentNumText.SetText(num.ToString("N0"));
         }
     }
 }
